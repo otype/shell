@@ -30,5 +30,5 @@ alias bc="bc -l"
 # VI
 alias vi=vim
 
-# cat with bat's full output (\\cat for the real one); piped output stays plain
+# cat with bat's full output (\cat for the real one); piped output stays plain
 (( $+commands[bat] )) && alias cat=bat
