@@ -29,3 +29,6 @@ alias bc="bc -l"
 
 # VI
 alias vi=vim
+
+# cat with syntax highlighting, no decorations or pager (\cat for the real one)
+(( $+commands[bat] )) && alias cat="bat -pp"
