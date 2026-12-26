@@ -18,7 +18,7 @@ Load order on shell startup (standard zsh startup file order):
 
 This is the core plugin mechanism:
 
-- `zsh/env-available/zshenv-<tool>` — one config file per tool/SDK (Android SDK, Docker, Emacs, Git, Goenv, powerline, pyenv, rbenv, Rust, tilix, etc.), each guarding its own logic (e.g. checking a binary exists or a directory is present) before exporting `PATH`/env vars or defining aliases.
+- `zsh/env-available/zshenv-<tool>` — one config file per tool/SDK (Android SDK, Docker, Emacs, Git, Goenv, powerline, pyenv, rbenv, Rust, tilix, etc.). Many check that a binary or directory exists before exporting `PATH`/env vars or defining aliases, but not all of them (see Conventions).
 - `zsh/env-enabled/` — contains **symlinks** to files in `env-available/`. Only files linked here get sourced by `zshenv`. This mirrors the Apache/nginx `sites-available`/`sites-enabled` pattern.
 
 To add a new tool config: create `zsh/env-available/zshenv-<name>`, following the existing files' pattern of guarding all logic with existence checks (`command -v`, `[[ -d ... ]]`, etc.) so the config is a no-op on machines without that tool. To enable it, symlink it into `zsh/env-enabled/`:
@@ -33,9 +33,11 @@ $ cd zsh/env-enabled && ln -nsf ../env-available/zshenv-<name>
 
 ### Installer
 
-`bin/install.sh` is the one-shot installer fetched via curl. It clones this repo to `$SHELL_ROOT` (default `~/.shell`), refuses to run if that directory already exists, and symlinks `zshenv`/`zshrc`/`zsh`/`zprofile` into `$HOME`, plus the theme into `~/.oh-my-zsh/themes/` if Oh My Zsh is present.
+`bin/install.sh` is the one-shot installer fetched via curl. It clones this repo to `$SHELL_ROOT` (default `~/.shell`), refuses to run if that directory already exists, moves existing non-symlink `~/.zshenv`/`~/.zshrc`/`~/.zsh`/`~/.zprofile` to `<name>.bak-<timestamp>`, and symlinks `zshenv`/`zshrc`/`zsh`/`zprofile` into `$HOME`, plus the theme into `~/.oh-my-zsh/themes/` if Oh My Zsh is present.
 
 ## Conventions
 
-- Every `env-available` config must be self-guarding (safe to source even when the tool it configures isn't installed).
+- New `env-available` configs must be self-guarding (safe to source even when the tool it configures isn't installed). Not every existing one is, so read a config before enabling it:
+  - no existence check: `docker`, `podman`, `awsume`, `flutter`; also `emacs`, `git` and `elixir` set variables or aliases without one
+  - partly guarded: `asdf` (`fpath` line), `rbenv` (aliases), `tilix` (aliases and the VTE script)
 - `$PATH` de-duplication happens once, centrally, in `zshenv` — don't add per-file dedup logic.

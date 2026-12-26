@@ -41,12 +41,8 @@ Shell is a configuration for [ZSH](https://www.zsh.org/) and [Oh My Zsh](https:/
 
 **Fresh machine:** clone and link in one step.
 
-> [!WARNING]
-> `install.sh` makes no backups. It replaces existing `~/.zshrc`, `~/.zshenv` and `~/.zprofile` files with links. If `~/.zsh` is already a directory, the link is created inside it (`~/.zsh/zsh`) and the setup does not work as intended. If you have any of these, save what you need and use `link.sh` instead:
->
-> ```console
-> $ git clone https://github.com/otype/shell.git ~/.shell && ~/.shell/link.sh
-> ```
+> [!NOTE]
+> Before linking, `install.sh` moves an existing `~/.zshenv`, `~/.zshrc`, `~/.zsh` or `~/.zprofile` that is not a symlink to `<name>.bak-<timestamp>`. Existing symlinks are replaced without a backup, and so is `~/.oh-my-zsh/themes/otype.zsh-theme`.
 
 ```console
 $ curl -L https://raw.githubusercontent.com/otype/shell/main/bin/install.sh | bash
