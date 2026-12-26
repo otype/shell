@@ -82,7 +82,15 @@ ln -nsf ${SHELL_ROOT}/zshrc ~/.zshrc
 ln -nsf ${SHELL_ROOT}/zsh ~/.zsh
 ln -nsf ${SHELL_ROOT}/zprofile ~/.zprofile
 
-[[ -d "$HOME/.oh-my-zsh/" ]] && ln -nsf ${SHELL_ROOT}/themes/otype.zsh-theme ${HOME}/.oh-my-zsh/themes/otype.zsh-theme
+if [[ -d "$HOME/.oh-my-zsh/" ]]; then
+  theme="${HOME}/.oh-my-zsh/themes/otype.zsh-theme"
+  # Keep an existing theme whose content differs from ours
+  if [[ -e "$theme" || -L "$theme" ]] && ! cmp -s "$theme" "${SHELL_ROOT}/themes/otype.zsh-theme"; then
+    mv "$theme" "$theme.bak-$TS"
+    echo "shell: Backup $theme -> $theme.bak-$TS"
+  fi
+  ln -nsf ${SHELL_ROOT}/themes/otype.zsh-theme "$theme"
+fi
 
 echo "shell: Installation finished."
 echo ""

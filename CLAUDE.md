@@ -33,7 +33,7 @@ $ cd zsh/env-enabled && ln -nsf ../env-available/zshenv-<name>
 
 ### Installer
 
-`bin/install.sh` is the one-shot installer fetched via curl. It clones this repo to `$SHELL_ROOT` (default `~/.shell`), refuses to run if that directory already exists, moves existing non-symlink `~/.zshenv`/`~/.zshrc`/`~/.zsh`/`~/.zprofile` to `<name>.bak-<timestamp>`, and symlinks `zshenv`/`zshrc`/`zsh`/`zprofile` into `$HOME`, plus the theme into `~/.oh-my-zsh/themes/` if Oh My Zsh is present.
+`bin/install.sh` is the one-shot installer fetched via curl. It clones this repo to `$SHELL_ROOT` (default `~/.shell`), refuses to run if that directory already exists, moves existing non-symlink `~/.zshenv`/`~/.zshrc`/`~/.zsh`/`~/.zprofile` to `<name>.bak-<timestamp>`, and symlinks `zshenv`/`zshrc`/`zsh`/`zprofile` into `$HOME`, plus the theme into `~/.oh-my-zsh/themes/` if Oh My Zsh is present (an existing theme with different content is moved to `.bak-<timestamp>` first).
 
 ## Conventions
 
