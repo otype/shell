@@ -68,6 +68,15 @@ checkout "${GITHUB}otype/shell.git"            "${SHELL_ROOT}"                  
 
 # Link all ZSH configs
 echo "shell: Symlink all ZSH configurations"
+# Move existing non-symlink targets (files or directories) out of the way
+TS="$(date +%Y%m%d-%H%M%S)"
+for name in .zshenv .zshrc .zsh .zprofile; do
+  target="${HOME}/${name}"
+  if [[ -e "$target" && ! -L "$target" ]]; then
+    mv "$target" "$target.bak-$TS"
+    echo "shell: Backup $target -> $target.bak-$TS"
+  fi
+done
 ln -nsf ${SHELL_ROOT}/zshenv ~/.zshenv
 ln -nsf ${SHELL_ROOT}/zshrc ~/.zshrc
 ln -nsf ${SHELL_ROOT}/zsh ~/.zsh
