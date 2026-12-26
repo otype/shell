@@ -42,7 +42,7 @@ Shell is a configuration for [ZSH](https://www.zsh.org/) and [Oh My Zsh](https:/
 **Fresh machine:** clone and link in one step.
 
 > [!NOTE]
-> Before linking, `install.sh` moves an existing `~/.zshenv`, `~/.zshrc`, `~/.zsh` or `~/.zprofile` that is not a symlink to `<name>.bak-<timestamp>`. Existing symlinks are replaced without a backup, and so is `~/.oh-my-zsh/themes/otype.zsh-theme`.
+> Before linking, `install.sh` moves an existing `~/.zshenv`, `~/.zshrc`, `~/.zsh` or `~/.zprofile` that is not a symlink to `<name>.bak-<timestamp>`. Existing symlinks there are replaced without a backup. If Oh My Zsh is installed, an existing `~/.oh-my-zsh/themes/otype.zsh-theme` (file or link) whose content differs from the repo's theme is moved to `otype.zsh-theme.bak-<timestamp>` as well.
 
 ```console
 $ curl -L https://raw.githubusercontent.com/otype/shell/main/bin/install.sh | bash
