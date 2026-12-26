@@ -20,9 +20,9 @@ Shell is a configuration for [ZSH](https://www.zsh.org/) and [Oh My Zsh](https:/
 ## ✨ Highlights
 
 - 🔌 **Pluggable.** One file per tool or SDK in `zsh/env-available/`. Enable one with a symlink, the same way nginx and Apache do with `sites-available` and `sites-enabled`.
-- 🛡️ **Safe by design.** Every configuration checks that its tool exists before touching `PATH` or defining aliases, so a file is a no-op on a machine without that tool.
+- 🛡️ **Mostly guarded.** Many configurations check that their tool exists before touching `PATH`, but not all of them, and most aliases are defined without a check. Read a file before enabling it.
 - ⚡ **Fast.** An interactive shell starts in about 40 ms (measured with `zsh -i -c exit` on the author's laptop), and a script that starts `zsh` pays about 4 ms for the environment files.
-- 📜 **Sensible history.** 100,000 entries, shared between sessions, with duplicates and blank lines removed.
+- 📜 **Sensible history.** 100,000 entries, shared between sessions, with consecutive duplicates and superfluous blanks removed.
 - 🎨 **A custom prompt.** The `otype` theme shows user, host, kernel, directory, git status and the version of the project's language.
 - 🧹 **Unique `PATH`.** De-duplicated once, centrally, with `typeset -U path`.
 
@@ -35,11 +35,18 @@ Shell is a configuration for [ZSH](https://www.zsh.org/) and [Oh My Zsh](https:/
 | [ZSH](https://www.zsh.org/) | the shell itself |
 | `git` and `curl` | for the installer |
 | [Oh My Zsh](https://ohmyz.sh/) | `zshrc` sources it. `install.sh` expects it to be there, `link.sh` installs it if missing |
-| Vim (optional) | fallback `$EDITOR` when Emacs is not installed, target of the `vi` alias |
+| Vim (optional) | with `zshenv-general`: fallback `$EDITOR` when `emacsclient` is not installed, target of the `vi` alias |
 
 ### Install
 
 **Fresh machine:** clone and link in one step.
+
+> [!WARNING]
+> `install.sh` makes no backups. It replaces existing `~/.zshrc`, `~/.zshenv` and `~/.zprofile` files with links. If `~/.zsh` is already a directory, the link is created inside it (`~/.zsh/zsh`) and the setup does not work as intended. If you have any of these, save what you need and use `link.sh` instead:
+>
+> ```console
+> $ git clone https://github.com/otype/shell.git ~/.shell && ~/.shell/link.sh
+> ```
 
 ```console
 $ curl -L https://raw.githubusercontent.com/otype/shell/main/bin/install.sh | bash
@@ -82,7 +89,7 @@ To disable it again, remove the link. Read a file before enabling it, some conta
 | `zshenv-elixir` | persistent shell history for IEx |
 | `zshenv-emacs` | `$EDITOR` and `$VISUAL` via `emacsclient`, aliases `e`, `ec`, `se` |
 | `zshenv-flutter` | Flutter on `PATH` |
-| `zshenv-general` | Emacs key bindings, `^S` forward history search, small aliases (`h`, `sl`, `bc`, `vi`) |
+| `zshenv-general` | Emacs key bindings, `^S` forward history search, small aliases (`h`, `sl`, `bc`, `vi`, and `cat` as `bat` when installed) |
 | `zshenv-git` | `gpr`, `gpt`, `gprf` |
 | `zshenv-goenv` | [goenv](https://github.com/syndbg/goenv) |
 | `zshenv-gpg` | `GPG_TTY` set the zsh-safe way |
@@ -117,7 +124,7 @@ ZSH reads its startup files in a fixed order. Each one has a single job here:
 
 `zshrc` enables these Oh My Zsh plugins: `colored-man-pages`, `colorize`, `emacs`, `git`, `git-extras`, `gh`, `history` and `sudo`. `zsh-autosuggestions` and `zsh-syntax-highlighting` are not installed. Add more to the `plugins=(...)` line, a list is in the [Oh My Zsh plugin wiki](https://github.com/ohmyzsh/ohmyzsh/wiki/Plugins).
 
-Because `zshenv` runs for every shell, it only exports variables and extends `PATH`. Aliases, key bindings and terminal settings are limited to interactive shells with `[[ -o interactive ]] || return 0`.
+Because `zshenv` runs for every shell, scripts included, a configuration should keep aliases, key bindings and terminal settings to interactive shells, for example with `[[ -o interactive ]] || return 0`. `zshenv-docker`, `zshenv-podman`, `zshenv-awsume`, `zshenv-rbenv` and `zshenv-tilix` do not: their aliases are defined in every shell.
 
 ## 🎨 The prompt
 
